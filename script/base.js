@@ -6,8 +6,8 @@ const WA_NUMBER = "390321838414";
 if (!/[?&]statico\b/.test(location.search)) document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", async function () {
-  await load("/component/navbar.html", "navbar");
-  await load("/component/footer.html", "footer");
+  await load("component/navbar.html", "navbar");
+  await load("component/footer.html", "footer");
 
   initMenu();
   initHeader();

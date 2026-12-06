@@ -31,8 +31,8 @@
   aspect-ratio: 1617 / 751;
   background: #fff;
   opacity: 0.08;
-  -webkit-mask: url("/img/debora-mark.png") no-repeat center / contain;
-  mask: url("/img/debora-mark.png") no-repeat center / contain;
+  -webkit-mask: url("../img/debora-mark.png") no-repeat center / contain;
+  mask: url("../img/debora-mark.png") no-repeat center / contain;
   pointer-events: none;
 }
 

@@ -18,8 +18,8 @@
   height: var(--mark-h);
   aspect-ratio: 1617 / 751;
   background: currentColor;
-  -webkit-mask: url("/img/debora-mark.png") no-repeat center / contain;
-  mask: url("/img/debora-mark.png") no-repeat center / contain;
+  -webkit-mask: url("../img/debora-mark.png") no-repeat center / contain;
+  mask: url("../img/debora-mark.png") no-repeat center / contain;
 }
 
 .brand-word {
