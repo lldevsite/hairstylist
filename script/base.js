@@ -5,6 +5,20 @@ const WA_NUMBER = "390321838414";
 /* ?statico disattiva le animazioni allo scroll (utile per gli screenshot) */
 if (!/[?&]statico\b/.test(location.search)) document.documentElement.classList.add("js");
 
+/* --- Niente zoom col doppio tocco, su tutta la pagina ---
+   iPhone ignora spesso touch-action: manipulation. Se un tocco arriva entro
+   350 ms dal precedente lo blocchiamo: Safari non zooma. Il pizzico con due
+   dita per ingrandire resta attivo (non passa da qui: usa due dita). */
+(function () {
+  let lastTouchEnd = 0;
+  document.addEventListener("touchend", function (e) {
+    if (e.touches.length > 0 || e.changedTouches.length > 1) return; // pizzico
+    const now = Date.now();
+    if (now - lastTouchEnd < 350 && !e.defaultPrevented) e.preventDefault();
+    lastTouchEnd = now;
+  }, { passive: false });
+})();
+
 document.addEventListener("DOMContentLoaded", async function () {
   await load("component/navbar.html", "navbar");
   await load("component/footer.html", "footer");
@@ -45,6 +59,27 @@ function initHeader() {
   window.addEventListener("scroll", update, { passive: true });
 }
 
+/* --- Tocco senza zoom ---
+   Su iPhone, toccare più volte di seguito ☰ e × fa scattare lo zoom col
+   doppio tocco anche con touch-action: manipulation. Gestendo noi il tocco
+   (preventDefault su touchend) Safari non zooma; il click resta per mouse
+   e tastiera. Se il dito si sposta (scroll) il tocco viene ignorato. */
+function onTap(el, handler) {
+  let startX = 0;
+  let startY = 0;
+  el.addEventListener("touchstart", function (e) {
+    startX = e.changedTouches[0].clientX;
+    startY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  el.addEventListener("touchend", function (e) {
+    const t = e.changedTouches[0];
+    if (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10) return;
+    e.preventDefault();
+    handler(e);
+  }, { passive: false });
+  el.addEventListener("click", handler);
+}
+
 /* --- Menu mobile --- */
 function initMenu() {
   const menuOpen = document.getElementById("menu-open");
@@ -53,33 +88,43 @@ function initMenu() {
   const overlay = document.getElementById("menu-overlay");
   if (!menuOpen || !menuClose || !sideMenu || !overlay) return;
 
-  function openMenu() {
+  /* il focus si sposta solo da tastiera: col tocco o il mouse Safari
+     disegnerebbe il bordo di focus su ☰ e × */
+  function fromPointer(e) {
+    return !!e && (e.type === "touchend" || e.detail > 0);
+  }
+
+  function openMenu(e) {
     sideMenu.classList.add("open");
     overlay.classList.add("open");
     sideMenu.setAttribute("aria-hidden", "false");
     menuOpen.setAttribute("aria-expanded", "true");
     document.body.classList.add("menu-open");
-    menuClose.focus();
+    if (!fromPointer(e)) menuClose.focus();
   }
 
-  function closeMenu() {
+  function closeMenu(e) {
     if (!sideMenu.classList.contains("open")) return;
     sideMenu.classList.remove("open");
     overlay.classList.remove("open");
     sideMenu.setAttribute("aria-hidden", "true");
     menuOpen.setAttribute("aria-expanded", "false");
     document.body.classList.remove("menu-open");
-    menuOpen.focus();
+    if (fromPointer(e)) {
+      if (sideMenu.contains(document.activeElement)) document.activeElement.blur();
+    } else {
+      menuOpen.focus();
+    }
   }
 
-  menuOpen.addEventListener("click", openMenu);
-  menuClose.addEventListener("click", closeMenu);
-  overlay.addEventListener("click", closeMenu);
+  onTap(menuOpen, openMenu);
+  onTap(menuClose, closeMenu);
+  onTap(overlay, closeMenu);
   sideMenu.querySelectorAll("a").forEach(function (link) {
     link.addEventListener("click", closeMenu);
   });
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape") closeMenu(event);
   });
 }
 

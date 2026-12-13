@@ -78,6 +78,10 @@ html {
     scroll-padding-top: var(--header-h);
     -webkit-text-size-adjust: 100%;
     scrollbar-color: var(--magenta) var(--blush);
+    /* mobile: niente zoom col doppio tocco (il pizzico per ingrandire resta) */
+    touch-action: manipulation;
+    /* mobile: niente riquadro grigio dietro a link e bottoni toccati */
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -104,6 +108,16 @@ a {
     color: inherit;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.22em;
+}
+
+/* niente zoom col doppio tocco su ciò che si clicca (iOS non sempre
+   rispetta il touch-action messo solo su html) */
+a,
+button,
+[role="button"],
+label,
+summary {
+    touch-action: manipulation;
 }
 
 button {
