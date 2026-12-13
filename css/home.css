@@ -247,6 +247,18 @@
   overflow: hidden;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  /* Safari: senza un transform proprio la faccia non viene trattata come
+     un piano 3D e backface-visibility non ha effetto */
+  -webkit-transform: rotateY(0deg);
+  transform: rotateY(0deg);
+}
+
+/* Safari iOS: titolo, bottone e foto hanno un proprio layer (z-index,
+   transition) e ignorano il backface-visibility della faccia: senza questo
+   si vedono a specchio quando la card è girata. */
+.flip-face * {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .flip-front {
@@ -309,6 +321,7 @@
 }
 
 .flip-back {
+  -webkit-transform: rotateY(180deg);
   transform: rotateY(180deg);
   background: var(--magenta);
   color: #fff;
@@ -577,39 +590,84 @@
   flex-direction: column;
   gap: var(--s-5);
   box-shadow: 0 18px 40px -28px rgba(42, 12, 29, 0.35);
+  transition: box-shadow 0.3s var(--ease-out);
 }
 
-.review:nth-child(2) {
-  background: var(--magenta);
-  color: #fff;
-}
+
 
 .review blockquote {
-  font-family: var(--font-display);
-  font-style: italic;
+  font-family: var(--font-body);
+  font-style: normal;
   font-size: 1.3rem;
   line-height: 1.35;
 }
 
 .review figcaption {
   margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
   font-weight: 600;
 }
 
-.review figcaption span {
+.review-avatar {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--magenta-soft);
+  color: var(--magenta);
+}
+
+.review-avatar svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* tutta la card è cliccabile: il link del nome si allarga su tutta la card */
+.review-link {
+  text-decoration: none;
+}
+
+.review-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.review:hover {
+  box-shadow: 0 22px 46px -24px rgba(42, 12, 29, 0.5);
+}
+
+.review:focus-within {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.review-link:focus-visible {
+  outline: none;
+}
+
+.review-name span {
   font-weight: 400;
   opacity: 0.75;
   margin-left: var(--s-2);
 }
 
-.review-flag {
-  align-self: flex-start;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: var(--r-pill);
-  border: 1px dashed currentColor;
-  opacity: 0.8;
+.review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+.review-date {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
 }
 
 /* --- Certificazioni: carosello --- */
@@ -716,23 +774,14 @@
   background: #fff;
   border-radius: var(--r-sm);
   box-shadow: 0 22px 40px -26px rgba(42, 12, 29, 0.5);
-  transform: rotate(var(--tilt, -1deg));
   transition:
     transform 0.6s var(--ease-out),
     box-shadow 0.6s var(--ease-out);
 }
 
-.cert:nth-child(even) .cert-paper {
-  --tilt: 1.2deg;
-}
-
-.cert:nth-child(3n) .cert-paper {
-  --tilt: -0.4deg;
-}
-
 .cert a:hover .cert-paper,
 .cert a:focus-visible .cert-paper {
-  transform: rotate(0deg) translateY(-6px);
+  transform: translateY(-6px);
   box-shadow: 0 30px 50px -26px rgba(42, 12, 29, 0.55);
 }
 
