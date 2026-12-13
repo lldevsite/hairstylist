@@ -14,12 +14,16 @@
   <link rel="icon" href="img/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" sizes="180x180" />
 
+  <link rel="preload" href="font/PlayfairDisplay-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="font/EncodeSans-VariableFont_wdth,wght.woff2" as="font" type="font/woff2" crossorigin />
+
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/shared.css" />
   <link rel="stylesheet" href="css/legal.css" />
 
-  <script src="script/components-loader.js"></script>
-  <script src="script/base.js"></script>
+  <script>if(!/[?&]statico\b/.test(location.search))document.documentElement.classList.add("js");</script>
+  <script src="script/components-loader.js" defer></script>
+  <script src="script/base.js" defer></script>
 </head>
 
 <body data-page="cookies">
@@ -210,17 +214,17 @@
               <li><strong>Componente aggiuntivo di opt-out per Google Analytics</strong>: Google mette a disposizione
                 un'estensione ufficiale per i principali browser desktop che disattiva in modo permanente il
                 tracciamento di Google Analytics su tutti i siti: <a href="https://tools.google.com/dlpage/gaoptout"
-                  target="_blank" rel="noopener">tools.google.com/dlpage/gaoptout</a>.</li>
+                  target="_blank" rel="noopener noreferrer">tools.google.com/dlpage/gaoptout</a>.</li>
               <li><strong>Dalle impostazioni del browser</strong>: puoi visualizzare, bloccare o cancellare in qualsiasi
                 momento i cookie già salvati seguendo le guide ufficiali del tuo browser:
-                <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Google
+                <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Google
                   Chrome</a>,
                 <a href="https://support.mozilla.org/it/kb/protezione-antitracciamento-avanzata-firefox-desktop"
-                  target="_blank" rel="noopener">Mozilla Firefox</a>,
+                  target="_blank" rel="noopener noreferrer">Mozilla Firefox</a>,
                 <a href="https://support.apple.com/it-it/guide/safari/sfri11471/mac" target="_blank"
-                  rel="noopener">Apple Safari</a>,
+                  rel="noopener noreferrer">Apple Safari</a>,
                 <a href="https://support.microsoft.com/it-it/microsoft-edge/eliminare-i-cookie-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09"
-                  target="_blank" rel="noopener">Microsoft Edge</a>.
+                  target="_blank" rel="noopener noreferrer">Microsoft Edge</a>.
               </li>
             </ul>
             <p>La disabilitazione totale dei cookie tecnici di terze parti potrebbe influire sulla visualizzazione della
@@ -233,14 +237,14 @@
             <p>Per ulteriori informazioni sulle modalità con cui i fornitori terzi trattano i dati raccolti tramite i
               rispettivi servizi, puoi consultare direttamente le loro informative ufficiali:</p>
             <ul class="legal-list">
-              <li><a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">Norme sulla privacy
+              <li><a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener noreferrer">Norme sulla privacy
                   di Google</a></li>
-              <li><a href="https://policies.google.com/technologies/cookies?hl=it" target="_blank" rel="noopener">Tipi
+              <li><a href="https://policies.google.com/technologies/cookies?hl=it" target="_blank" rel="noopener noreferrer">Tipi
                   di cookie utilizzati da Google</a></li>
               <li><a href="https://policies.google.com/technologies/partner-sites?hl=it" target="_blank"
-                  rel="noopener">Come Google utilizza i dati quando si usano siti o app di partner</a></li>
+                  rel="noopener noreferrer">Come Google utilizza i dati quando si usano siti o app di partner</a></li>
               <li><a href="https://www.whatsapp.com/legal/privacy-policy-eea?lang=it" target="_blank"
-                  rel="noopener">Informativa sulla privacy di WhatsApp (SEE)</a></li>
+                  rel="noopener noreferrer">Informativa sulla privacy di WhatsApp (SEE)</a></li>
             </ul>
             <p>L'eventuale trasferimento di dati verso gli Stati Uniti da parte di Google LLC avviene nel rispetto degli
               artt. 45 e 46 del GDPR, sulla base del <strong>EU-U.S. Data Privacy Framework (DPF)</strong> e delle
@@ -251,7 +255,7 @@
             <h2 id="h-diritti">7. Diritti dell'interessato e aggiornamenti</h2>
             <p>Puoi esercitare in ogni momento i diritti previsti dagli articoli 15–22 del GDPR (accesso, rettifica,
               cancellazione, limitazione, opposizione e revoca del consenso) e proporre reclamo al <a
-                href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati
+                href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati
                 personali</a>. Tutte le modalità di contatto sono indicate nella sezione <a
                 href="privacy.html#diritti">Diritti dell'interessato</a> dell'Informativa sulla Privacy.</p>
             <p>Questa Cookie Policy verrà aggiornata contestualmente all'eventuale attivazione di Google Analytics 4 o

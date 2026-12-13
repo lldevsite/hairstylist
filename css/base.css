@@ -45,7 +45,6 @@
     --blush: #fbf4f7;
     --paper: #ffffff;
     --coral: #f88e5e;
-    --rose: #fe4e74;
     --ink: #2a0c1d;
     --ink-soft: #6a4657;
     --on-dark-soft: #e9c9d7;
@@ -195,15 +194,6 @@ p {
     max-width: var(--max);
     margin-inline: auto;
     padding-inline: var(--gutter);
-}
-
-.visually-hidden {
-    position: absolute !important;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
 }
 
 .skip-link {

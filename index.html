@@ -14,12 +14,16 @@
   <link rel="icon" href="img/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" sizes="180x180" />
 
+  <link rel="preload" href="font/PlayfairDisplay-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="font/EncodeSans-VariableFont_wdth,wght.woff2" as="font" type="font/woff2" crossorigin />
+
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/shared.css" />
   <link rel="stylesheet" href="css/home.css" />
 
-  <script src="script/components-loader.js"></script>
-  <script src="script/base.js"></script>
+  <script>if(!/[?&]statico\b/.test(location.search))document.documentElement.classList.add("js");</script>
+  <script src="script/components-loader.js" defer></script>
+  <script src="script/base.js" defer></script>
 </head>
 
 <body data-page="home">
@@ -32,8 +36,16 @@
     <section class="hero" aria-labelledby="hero-title">
       <span class="hero-watermark" aria-hidden="true"></span>
       <div class="hero-photo">
-        <img src="img/hero.jpg" alt="Una parrucchiera sistema i capelli lunghi e mossi di una cliente in salone"
-          width="2752" height="1536" fetchpriority="high" />
+        <picture>
+          <source type="image/avif"
+            srcset="img/hero-960.avif 960w, img/hero-1920.avif 1920w"
+            sizes="(max-width: 860px) 100vw, 64vw" />
+          <source type="image/webp"
+            srcset="img/hero-960.webp 960w, img/hero-1920.webp 1920w"
+            sizes="(max-width: 860px) 100vw, 64vw" />
+          <img src="img/hero.jpg" alt="Una parrucchiera sistema i capelli lunghi e mossi di una cliente in salone"
+            width="1920" height="1072" fetchpriority="high" />
+        </picture>
       </div>
 
       <div class="wrap hero-inner">
@@ -86,7 +98,7 @@
           <article class="flip-card" data-reveal="rise">
             <div class="flip-inner">
               <div class="flip-face flip-front">
-                <img src="img/servizi/taglio.jpg" alt="Piega con phon e spazzola in salone" loading="lazy" width="900"
+                <img src="img/servizi/taglio.jpg" alt="Piega con phon e spazzola in salone" loading="lazy" decoding="async" width="900"
                   height="601" />
                 <div class="flip-front-text">
                   <h3>Taglio e piega</h3>
@@ -129,7 +141,7 @@
           <article class="flip-card" data-reveal="rise" style="--d: .12s">
             <div class="flip-inner">
               <div class="flip-face flip-front">
-                <img src="img/servizi/colore.jpg" alt="Capelli lunghi mossi con colore lilla" loading="lazy"
+                <img src="img/servizi/colore.jpg" alt="Capelli lunghi mossi con colore lilla" loading="lazy" decoding="async"
                   width="900" height="1350" />
                 <div class="flip-front-text">
                   <h3>Colore e schiariture</h3>
@@ -172,7 +184,7 @@
           <article class="flip-card" data-reveal="rise" style="--d: .24s">
             <div class="flip-inner">
               <div class="flip-face flip-front">
-                <img src="img/servizi/acconciature.jpg" alt="Raccolto intrecciato con fermagli colorati" loading="lazy"
+                <img src="img/servizi/acconciature.jpg" alt="Raccolto intrecciato con fermagli colorati" loading="lazy" decoding="async"
                   width="900" height="1350" />
                 <div class="flip-front-text">
                   <h3>Acconciature da cerimonia</h3>
@@ -234,21 +246,21 @@
 
         <div class="masonry">
           <button class="tile" type="button" data-lightbox data-reveal="rise"><img src="img/salone/salone-5.jpg"
-              alt="Postazione lavaggio con cliente" loading="lazy" width="1100" height="1648" /></button>
+              alt="Postazione lavaggio con cliente" loading="lazy" decoding="async" width="1100" height="1648" /></button>
           <button class="tile" type="button" data-lightbox data-reveal="rise" style="--d: .12s"><img
-              src="img/salone/salone-1.jpg" alt="Postazioni con poltrone rosa e specchi" loading="lazy" width="1100"
+              src="img/salone/salone-1.jpg" alt="Postazioni con poltrone rosa e specchi" loading="lazy" decoding="async" width="1100"
               height="733" /></button>
           <button class="tile" type="button" data-lightbox data-reveal="rise" style="--d: .24s"><img
-              src="img/salone/salone-6.jpg" alt="Spazzole, pettini e piastra sul banco di lavoro" loading="lazy"
+              src="img/salone/salone-6.jpg" alt="Spazzole, pettini e piastra sul banco di lavoro" loading="lazy" decoding="async"
               width="1100" height="632" /></button>
           <button class="tile" type="button" data-lightbox data-reveal="rise" style="--d: .06s"><img
-              src="img/salone/salone-3.jpg" alt="Sala con specchi tondi e poltrone nere" loading="lazy" width="1100"
+              src="img/salone/salone-3.jpg" alt="Sala con specchi tondi e poltrone nere" loading="lazy" decoding="async" width="1100"
               height="764" /></button>
           <button class="tile" type="button" data-lightbox data-reveal="rise" style="--d: .18s"><img
-              src="img/salone/salone-2.jpg" alt="Postazioni affacciate sulle finestre" loading="lazy" width="1100"
+              src="img/salone/salone-2.jpg" alt="Postazioni affacciate sulle finestre" loading="lazy" decoding="async" width="1100"
               height="825" /></button>
           <button class="tile" type="button" data-lightbox data-reveal="rise" style="--d: .3s"><img
-              src="img/salone/salone-4.jpg" alt="Il salone visto dall'ingresso" loading="lazy" width="1100"
+              src="img/salone/salone-4.jpg" alt="Il salone visto dall'ingresso" loading="lazy" decoding="async" width="1100"
               height="734" /></button>
         </div>
       </div>
@@ -264,33 +276,33 @@
         </div>
 
         <div class="works-grid">
-          <button class="work work-tall" type="button" data-lightbox data-reveal="rise" data-caption="Biondo caramello, onde morbide">
+          <button class="work" type="button" data-lightbox data-reveal="rise" data-caption="Biondo caramello, onde morbide">
             <img src="img/lavori/lavoro-1.jpg" alt="Capelli lunghi biondi con onde morbide, vista da dietro"
-              loading="lazy" width="1000" height="1500" />
+              loading="lazy" decoding="async" width="1000" height="1500" />
             <span class="work-cap">Biondo caramello</span>
           </button>
           <button class="work" type="button" data-lightbox data-reveal="rise" style="--d: .12s" data-caption="Piega mossa su castano dorato">
-            <img src="img/lavori/lavoro-2.jpg" alt="Capelli castani mossi su sfondo rosa" loading="lazy" width="1000"
+            <img src="img/lavori/lavoro-2.jpg" alt="Capelli castani mossi su sfondo rosa" loading="lazy" decoding="async" width="1000"
               height="668" />
             <span class="work-cap">Piega mossa</span>
           </button>
           <button class="work" type="button" data-lightbox data-reveal="rise" style="--d: .24s" data-caption="Raccolto con onde per cerimonia">
-            <img src="img/lavori/lavoro-3.jpg" alt="Raccolto in preparazione con onde fissate" loading="lazy"
+            <img src="img/lavori/lavoro-3.jpg" alt="Raccolto in preparazione con onde fissate" loading="lazy" decoding="async"
               width="1000" height="667" />
             <span class="work-cap">Raccolto cerimonia</span>
           </button>
-          <button class="work work-tall" type="button" data-lightbox data-reveal="rise" style="--d: .06s" data-caption="Taglio uomo, laterali corti">
-            <img src="img/lavori/lavoro-6.jpg" alt="Uomo con taglio corto ai lati durante la piega" loading="lazy"
+          <button class="work" type="button" data-lightbox data-reveal="rise" style="--d: .06s" data-caption="Taglio uomo, laterali corti">
+            <img src="img/lavori/lavoro-6.jpg" alt="Uomo con taglio corto ai lati durante la piega" loading="lazy" decoding="async"
               width="1000" height="1500" />
             <span class="work-cap">Taglio uomo</span>
           </button>
           <button class="work" type="button" data-lightbox data-reveal="rise" style="--d: .18s" data-caption="Ricci naturali definiti">
-            <img src="img/lavori/lavoro-5.jpg" alt="Ricci naturali voluminosi" loading="lazy" width="1000"
+            <img src="img/lavori/lavoro-5.jpg" alt="Ricci naturali voluminosi" loading="lazy" decoding="async" width="1000"
               height="1000" />
             <span class="work-cap">Ricci naturali</span>
           </button>
           <button class="work" type="button" data-lightbox data-reveal="rise" style="--d: .3s" data-caption="Pompadour con sfumatura">
-            <img src="img/lavori/lavoro-4.jpg" alt="Uomo con pompadour e sfumatura laterale" loading="lazy"
+            <img src="img/lavori/lavoro-4.jpg" alt="Uomo con pompadour e sfumatura laterale" loading="lazy" decoding="async"
               width="1000" height="1498" />
             <span class="work-cap">Pompadour</span>
           </button>
@@ -301,7 +313,7 @@
     <!-- PERCHÉ SCEGLIERCI + RECENSIONI GOOGLE -->
     <section class="why" id="recensioni" aria-labelledby="why-title">
       <div class="wrap why-inner">
-        <div class="why-score" data-reveal="rise">
+        <div data-reveal="rise">
           <h2 id="why-title">Perché sceglierci</h2>
           <div class="score">
             <span class="score-num">4,9</span>
@@ -319,7 +331,7 @@
             </div>
           </div>
           <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&amp;query=Orella+Debora+Biandrate"
-            target="_blank" rel="noopener">Leggi le recensioni <span class="btn-icon"><svg viewBox="0 0 24 24"
+            target="_blank" rel="noopener noreferrer">Leggi le recensioni <span class="btn-icon"><svg viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 aria-hidden="true">
                 <path d="M7 17L17 7M8 7h9v9" />
@@ -342,13 +354,11 @@
         </ul>
       </div>
 
-      <!-- Recensioni: incollare qui il testo reale delle recensioni Google (nome + testo).
-           Link della card: sostituire href="#" nel tag <a class="review-link"> di ogni recensione. -->
       <div class="wrap">
         <div class="reviews">
           <figure class="review" data-reveal="rise">
             <div class="review-meta">
-              <span class="stars review-stars" role="img" aria-label="5 stelle su 5">
+              <span class="stars" role="img" aria-label="5 stelle su 5">
                 <svg viewBox="0 0 100 20" aria-hidden="true">
                   <use href="#star" x="0" width="20" height="20" />
                   <use href="#star" x="20" width="20" height="20" />
@@ -357,7 +367,7 @@
                   <use href="#star" x="80" width="20" height="20" />
                 </svg>
               </span>
-              <time class="review-date" datetime="">Ottobre 2026</time>
+              <time class="review-date" datetime="2026-10">Ottobre 2026</time>
             </div>
             <blockquote>Deborah simpaticissima e sempre sorridente ma soprattutto super professionale sempre aggiornata sulle ultime tecniche.</blockquote>
             <figcaption>
@@ -367,12 +377,12 @@
                   <path d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7z" />
                 </svg>
               </span>
-              <a class="review-name review-link" href="https://maps.app.goo.gl/chhvJmRF6aoBx2YK7" target="_blank" rel="noopener">Annalisa Laria <span>su Google</span></a>
+              <a class="review-name review-link" href="https://maps.app.goo.gl/chhvJmRF6aoBx2YK7" target="_blank" rel="noopener noreferrer">Annalisa Laria <span>su Google</span></a>
             </figcaption>
           </figure>
           <figure class="review" data-reveal="rise" style="--d: .08s">
             <div class="review-meta">
-              <span class="stars review-stars" role="img" aria-label="5 stelle su 5">
+              <span class="stars" role="img" aria-label="5 stelle su 5">
                 <svg viewBox="0 0 100 20" aria-hidden="true">
                   <use href="#star" x="0" width="20" height="20" />
                   <use href="#star" x="20" width="20" height="20" />
@@ -381,7 +391,7 @@
                   <use href="#star" x="80" width="20" height="20" />
                 </svg>
               </span>
-              <time class="review-date" datetime="">Settembre 2026</time>
+              <time class="review-date" datetime="2026-09">Settembre 2026</time>
             </div>
             <blockquote>Colore stupendo, ottimo il taglio, massaggio rilassante, ambiente sereno. Consiglio fortemente per rigenerare capelli e anima.</blockquote>
             <figcaption>
@@ -391,12 +401,12 @@
                   <path d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7z" />
                 </svg>
               </span>
-              <a class="review-name review-link" href="https://maps.app.goo.gl/nBjMMWQczS3vU67b6" target="_blank" rel="noopener">Angelica Caffino <span>su Google</span></a>
+              <a class="review-name review-link" href="https://maps.app.goo.gl/nBjMMWQczS3vU67b6" target="_blank" rel="noopener noreferrer">Angelica Caffino <span>su Google</span></a>
             </figcaption>
           </figure>
           <figure class="review" data-reveal="rise" style="--d: .16s">
             <div class="review-meta">
-              <span class="stars review-stars" role="img" aria-label="5 stelle su 5">
+              <span class="stars" role="img" aria-label="5 stelle su 5">
                 <svg viewBox="0 0 100 20" aria-hidden="true">
                   <use href="#star" x="0" width="20" height="20" />
                   <use href="#star" x="20" width="20" height="20" />
@@ -405,7 +415,7 @@
                   <use href="#star" x="80" width="20" height="20" />
                 </svg>
               </span>
-              <time class="review-date" datetime="">Febbraio 2026</time>
+              <time class="review-date" datetime="2026-02">Febbraio 2026</time>
             </div>
             <blockquote>Negozio super accogliente! Debora, la titolare, è bravissima e simpaticissima: ti fa sentire subito a tuo agio ed è molto professionale.
             </blockquote>
@@ -416,7 +426,7 @@
                   <path d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7z" />
                 </svg>
               </span>
-              <a class="review-name review-link" href="https://maps.app.goo.gl/SHBaWyHaoDHN1iANA" target="_blank" rel="noopener">Giorgia Trogu <span>su Google</span></a>
+              <a class="review-name review-link" href="https://maps.app.goo.gl/SHBaWyHaoDHN1iANA" target="_blank" rel="noopener noreferrer">Giorgia Trogu <span>su Google</span></a>
             </figcaption>
           </figure>
         </div>
@@ -449,54 +459,54 @@
 
         <ul class="carousel-track" aria-label="Certificazioni, scorri in orizzontale">
           <li class="cert">
-            <a href="img/certificazioni/certificato-1.svg" target="_blank" rel="noopener">
+            <a href="img/certificazioni/certificato-1.svg" target="_blank" rel="noopener noreferrer">
               <span class="cert-paper"><img src="img/certificazioni/certificato-1.svg"
-                  alt="Attestato di colorimetria avanzata" loading="lazy" width="1123" height="794"
+                  alt="Attestato di colorimetria avanzata" loading="lazy" decoding="async" width="1123" height="794"
                   draggable="false" /></span>
               <span class="cert-name">Colorimetria avanzata</span>
               <span class="cert-meta">Ente e anno</span>
             </a>
           </li>
           <li class="cert">
-            <a href="img/certificazioni/certificato-2.svg" target="_blank" rel="noopener">
+            <a href="img/certificazioni/certificato-2.svg" target="_blank" rel="noopener noreferrer">
               <span class="cert-paper"><img src="img/certificazioni/certificato-2.svg"
-                  alt="Attestato sulle tecniche di balayage" loading="lazy" width="1123" height="794"
+                  alt="Attestato sulle tecniche di balayage" loading="lazy" decoding="async" width="1123" height="794"
                   draggable="false" /></span>
               <span class="cert-name">Tecniche di balayage</span>
               <span class="cert-meta">Ente e anno</span>
             </a>
           </li>
           <li class="cert">
-            <a href="img/certificazioni/certificato-3.svg" target="_blank" rel="noopener">
+            <a href="img/certificazioni/certificato-3.svg" target="_blank" rel="noopener noreferrer">
               <span class="cert-paper"><img src="img/certificazioni/certificato-3.svg"
-                  alt="Attestato di acconciature sposa" loading="lazy" width="1123" height="794"
+                  alt="Attestato di acconciature sposa" loading="lazy" decoding="async" width="1123" height="794"
                   draggable="false" /></span>
               <span class="cert-name">Acconciature sposa</span>
               <span class="cert-meta">Ente e anno</span>
             </a>
           </li>
           <li class="cert">
-            <a href="img/certificazioni/certificato-4.svg" target="_blank" rel="noopener">
+            <a href="img/certificazioni/certificato-4.svg" target="_blank" rel="noopener noreferrer">
               <span class="cert-paper"><img src="img/certificazioni/certificato-4.svg"
-                  alt="Attestato di taglio uomo e sfumature" loading="lazy" width="1123" height="794"
+                  alt="Attestato di taglio uomo e sfumature" loading="lazy" decoding="async" width="1123" height="794"
                   draggable="false" /></span>
               <span class="cert-name">Taglio uomo e sfumature</span>
               <span class="cert-meta">Ente e anno da inserire</span>
             </a>
           </li>
           <li class="cert">
-            <a href="img/certificazioni/certificato-5.svg" target="_blank" rel="noopener">
+            <a href="img/certificazioni/certificato-5.svg" target="_blank" rel="noopener noreferrer">
               <span class="cert-paper"><img src="img/certificazioni/certificato-5.svg"
-                  alt="Attestato di trattamenti ricostruttivi" loading="lazy" width="1123" height="794"
+                  alt="Attestato di trattamenti ricostruttivi" loading="lazy" decoding="async" width="1123" height="794"
                   draggable="false" /></span>
               <span class="cert-name">Trattamenti ricostruttivi</span>
               <span class="cert-meta">Ente e anno da inserire</span>
             </a>
           </li>
           <li class="cert">
-            <a href="img/certificazioni/certificato-6.svg" target="_blank" rel="noopener">
+            <a href="img/certificazioni/certificato-6.svg" target="_blank" rel="noopener noreferrer">
               <span class="cert-paper"><img src="img/certificazioni/certificato-6.svg"
-                  alt="Attestato di aggiornamento tendenze" loading="lazy" width="1123" height="794"
+                  alt="Attestato di aggiornamento tendenze" loading="lazy" decoding="async" width="1123" height="794"
                   draggable="false" /></span>
               <span class="cert-name">Aggiornamento tendenze</span>
               <span class="cert-meta">Ente e anno da inserire</span>
@@ -511,7 +521,7 @@
     <!-- CONTATTI -->
     <section class="contact" id="contatti" aria-labelledby="contatti-title">
       <div class="wrap contact-inner">
-        <div class="contact-copy">
+        <div>
           <h2 id="contatti-title" data-reveal="rise">Prenota il tuo appuntamento</h2>
           <a class="contact-phone" href="tel:+390321838414" data-reveal="rise" style="--d: .08s">0321 83 84 14</a>
           <div class="contact-actions" data-reveal="rise" style="--d: .16s">
@@ -537,7 +547,7 @@
             src="https://www.google.com/maps?q=Via+Valsesia+5,+28061+Biandrate+NO&amp;output=embed" loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
           <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+Valsesia+5+Biandrate"
-            target="_blank" rel="noopener">Indicazioni stradali</a>
+            target="_blank" rel="noopener noreferrer">Indicazioni stradali</a>
         </div>
       </div>
     </section>

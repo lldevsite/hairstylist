@@ -14,12 +14,16 @@
   <link rel="icon" href="img/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" sizes="180x180" />
 
+  <link rel="preload" href="font/PlayfairDisplay-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="font/EncodeSans-VariableFont_wdth,wght.woff2" as="font" type="font/woff2" crossorigin />
+
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/shared.css" />
   <link rel="stylesheet" href="css/legal.css" />
 
-  <script src="script/components-loader.js"></script>
-  <script src="script/base.js"></script>
+  <script>if(!/[?&]statico\b/.test(location.search))document.documentElement.classList.add("js");</script>
+  <script src="script/components-loader.js" defer></script>
+  <script src="script/base.js" defer></script>
 </head>
 
 <body data-page="privacy">
@@ -272,7 +276,7 @@
             <div class="legal-note">
               Qualora ritenessi che il trattamento dei tuoi dati avvenga in violazione della normativa vigente, hai il
               diritto di proporre reclamo al <strong>Garante per la protezione dei dati personali</strong> (<a
-                href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>) o di adire
+                href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">garanteprivacy.it</a>) o di adire
               le opportune sedi giudiziarie (artt. 77 e 79 GDPR).
             </div>
           </section>

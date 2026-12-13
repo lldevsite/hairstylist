@@ -14,12 +14,16 @@
   <link rel="icon" href="img/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" sizes="180x180" />
 
+  <link rel="preload" href="font/PlayfairDisplay-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="font/EncodeSans-VariableFont_wdth,wght.woff2" as="font" type="font/woff2" crossorigin />
+
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/shared.css" />
   <link rel="stylesheet" href="css/servizi.css" />
 
-  <script src="script/components-loader.js"></script>
-  <script src="script/base.js"></script>
+  <script>if(!/[?&]statico\b/.test(location.search))document.documentElement.classList.add("js");</script>
+  <script src="script/components-loader.js" defer></script>
+  <script src="script/base.js" defer></script>
 </head>
 
 <body data-page="servizi">
@@ -41,8 +45,8 @@
 
       <section class="cat" id="taglio" aria-labelledby="t-taglio" data-reveal="rise">
         <figure class="cat-photo"><img src="img/servizi/taglio.jpg"
-            alt="Piega con phon e spazzola" width="900" height="601" /></figure>
-        <div class="cat-body">
+            alt="Piega con phon e spazzola" width="900" height="601" decoding="async" /></figure>
+        <div>
           <h2 id="t-taglio">Taglio e piega</h2>
           <p class="cat-intro">Si comincia sempre parlando: come porti i capelli ogni giorno e
             quanto tempo hai per sistemarli.</p>
@@ -74,8 +78,8 @@
 
       <section class="cat" id="colore" aria-labelledby="t-colore" data-reveal="rise">
         <figure class="cat-photo"><img src="img/servizi/colore.jpg"
-            alt="Capelli lunghi colorati lilla" width="900" height="1350" /></figure>
-        <div class="cat-body">
+            alt="Capelli lunghi colorati lilla" width="900" height="1350" loading="lazy" decoding="async" /></figure>
+        <div>
           <h2 id="t-colore">Colore e schiariture</h2>
           <p class="cat-intro">La tonalità la scegliamo insieme, allo specchio. Se cambi tanto, ci
             arriviamo per gradi.</p>
@@ -114,8 +118,8 @@
 
       <section class="cat" id="uomo" aria-labelledby="t-uomo" data-reveal="rise">
         <figure class="cat-photo"><img src="img/servizi/uomo.jpg"
-            alt="Taglio uomo con macchinetta" width="900" height="600" /></figure>
-        <div class="cat-body">
+            alt="Taglio uomo con macchinetta" width="900" height="600" loading="lazy" decoding="async" /></figure>
+        <div>
           <h2 id="t-uomo">Uomo</h2>
           <p class="cat-intro">Il salone è unisex: stessa cura, stessi tempi giusti.</p>
           <ul class="svc-list">
@@ -146,8 +150,8 @@
 
       <section class="cat" id="cerimonia" aria-labelledby="t-cerimonia" data-reveal="rise">
         <figure class="cat-photo"><img src="img/servizi/acconciature.jpg"
-            alt="Raccolto intrecciato con fermagli" width="900" height="1350" /></figure>
-        <div class="cat-body">
+            alt="Raccolto intrecciato con fermagli" width="900" height="1350" loading="lazy" decoding="async" /></figure>
+        <div>
           <h2 id="t-cerimonia">Acconciature da cerimonia</h2>
           <p class="cat-intro">Per i giorni da ricordare. Prenota con un po' di anticipo, soprattutto
             in primavera e d'estate.</p>
@@ -179,8 +183,8 @@
 
       <section class="cat" id="trattamenti" aria-labelledby="t-trattamenti" data-reveal="rise">
         <figure class="cat-photo"><img src="img/servizi/trattamenti.jpg"
-            alt="Lavaggio e trattamento al lavatesta" width="900" height="600" /></figure>
-        <div class="cat-body">
+            alt="Lavaggio e trattamento al lavatesta" width="900" height="600" loading="lazy" decoding="async" /></figure>
+        <div>
           <h2 id="t-trattamenti">Trattamenti</h2>
           <p class="cat-intro">Per capelli stressati da colore, piastra o estate.</p>
           <ul class="svc-list">

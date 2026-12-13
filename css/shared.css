@@ -64,10 +64,6 @@
   box-shadow: 0 1px 0 rgba(42, 12, 29, 0.08);
 }
 
-.site-header.on-light {
-  color: var(--magenta);
-}
-
 .header-inner {
   height: var(--header-h);
   display: flex;

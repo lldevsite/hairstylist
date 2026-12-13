@@ -19,8 +19,10 @@ if (!/[?&]statico\b/.test(location.search)) document.documentElement.classList.a
 })();
 
 document.addEventListener("DOMContentLoaded", async function () {
-  await load("component/navbar.html", "navbar");
-  await load("component/footer.html", "footer");
+  await Promise.all([
+    load("component/navbar.html", "navbar"),
+    load("component/footer.html", "footer"),
+  ]);
 
   initMenu();
   initHeader();
@@ -38,7 +40,7 @@ function initWhatsApp() {
     const text = el.getAttribute("data-wa") || "Ciao Debora, vorrei prenotare un appuntamento.";
     el.setAttribute("href", "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text));
     el.setAttribute("target", "_blank");
-    el.setAttribute("rel", "noopener");
+    el.setAttribute("rel", "noopener noreferrer");
   });
 }
 
@@ -154,6 +156,7 @@ function initFlipCards() {
   document.querySelectorAll(".flip-card").forEach(function (card) {
     const front = card.querySelector(".flip-front");
     const back = card.querySelector(".flip-back");
+    if (!front || !back) return;
     const toggles = card.querySelectorAll("[data-flip]");
 
     function setFlipped(flipped) {
@@ -223,8 +226,9 @@ function initCarousel() {
     const next = root.querySelector("[data-next]");
     const bar = root.querySelector(".carousel-progress span");
     const count = root.querySelector("[data-count]");
+    if (!track) return;
     const slides = track.children;
-    if (!track || !slides.length) return;
+    if (!slides.length) return;
 
     function step() {
       const first = slides[0].getBoundingClientRect();
@@ -233,16 +237,18 @@ function initCarousel() {
     }
 
     function update() {
+      const s = step();
+      if (!s) return;
       const max = track.scrollWidth - track.clientWidth;
       const ratio = max > 0 ? track.scrollLeft / max : 1;
-      const visible = Math.max(1, Math.round(track.clientWidth / step()));
+      const visible = Math.max(1, Math.round(track.clientWidth / s));
       const share = Math.min(1, visible / slides.length);
       if (bar) {
         bar.style.width = share * 100 + "%";
         bar.style.transform = "translateX(" + ratio * ((1 - share) / share) * 100 + "%)";
       }
       if (count) {
-        const firstIndex = Math.round(track.scrollLeft / step()) + 1;
+        const firstIndex = Math.round(track.scrollLeft / s) + 1;
         const lastIndex = Math.min(slides.length, firstIndex + visible - 1);
         count.textContent =
           (visible > 1 ? firstIndex + "–" + lastIndex : firstIndex) + " di " + slides.length;
