@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   initFlipCards();
   initLightbox();
   initCarousel();
+  initLegalToc();
 });
 
 /* --- Link WhatsApp: ogni elemento con data-wa diventa un link wa.me --- */
@@ -279,5 +280,24 @@ function initCarousel() {
     }, true);
 
     update();
+  });
+}
+
+/* --- Indice pagine legali: chiuso di default su mobile --- */
+function initLegalToc() {
+  const toc = document.querySelector(".legal-toc-details");
+  if (!toc) return;
+
+  const mq = window.matchMedia("(max-width: 960px)");
+  const sync = function () {
+    toc.open = !mq.matches;
+  };
+  sync();
+  mq.addEventListener("change", sync);
+
+  toc.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      if (mq.matches) toc.open = false;
+    });
   });
 }

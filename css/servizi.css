@@ -43,64 +43,22 @@
   }
 }
 
-/* --- Navigazione categorie --- */
-.cat-nav {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 50;
-  background: var(--blush);
-  border-bottom: 1px solid rgba(42, 12, 29, 0.1);
-}
-
-.cat-nav-inner {
-  display: flex;
-  gap: var(--s-2);
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-block: var(--s-3);
-}
-
-.cat-nav-inner::-webkit-scrollbar {
-  display: none;
-}
-
-.cat-nav a {
-  flex: none;
-  padding: 8px 16px;
-  border-radius: var(--r-pill);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-  color: var(--plum);
-  border: 1px solid rgba(42, 12, 29, 0.18);
-  transition:
-    background-color 0.3s var(--ease-out),
-    color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out);
-}
-
-.cat-nav a:hover {
-  background: var(--magenta);
-  border-color: var(--magenta);
-  color: #fff;
-}
-
-html {
-  scroll-padding-top: calc(var(--header-h) + 64px);
-}
-
 /* --- Categorie --- */
 .cats {
   padding-block: var(--s-9);
   display: grid;
-  gap: var(--s-10);
+  gap: var(--s-9);
 }
 
 .cat {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--s-8);
-  align-items: start;
+  gap: clamp(var(--s-6), 4.5vw, var(--s-8));
+  align-items: center;
+}
+
+.cat:nth-child(even) {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
 
 .cat:nth-child(even) .cat-photo {
@@ -108,11 +66,10 @@ html {
 }
 
 .cat-photo {
-  position: sticky;
-  top: calc(var(--header-h) + 88px);
+  width: 100%;
+  height: 520px;
   border-radius: var(--r-lg);
   overflow: hidden;
-  aspect-ratio: 4 / 5;
   background: var(--magenta-soft);
 }
 
@@ -123,17 +80,20 @@ html {
 }
 
 .cat h2 {
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  line-height: 1.05;
   color: var(--magenta);
 }
 
 .cat-intro {
-  margin-top: var(--s-4);
+  margin-top: var(--s-3);
   color: var(--ink-soft);
-  font-size: 1.125rem;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .svc-list {
-  margin-top: var(--s-7);
+  margin-top: var(--s-5);
   border-top: 1px solid rgba(42, 12, 29, 0.16);
 }
 
@@ -141,28 +101,37 @@ html {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s-5);
-  padding-block: var(--s-5);
+  gap: var(--s-4);
+  padding-block: 14px;
   border-bottom: 1px solid rgba(42, 12, 29, 0.16);
 }
 
+.svc-list li > div {
+  min-width: 0;
+}
+
 .svc-list h3 {
-  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  line-height: 1.15;
   color: var(--plum);
 }
 
 .svc-list p {
   margin-top: var(--s-1);
   color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 
 .svc-list a {
   flex: none;
+  min-width: 96px;
+  text-align: center;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   text-decoration: none;
   color: var(--magenta-deep);
-  padding: 10px 18px;
+  padding: 8px 16px;
   border-radius: var(--r-pill);
   border: 1px solid currentColor;
   transition:
@@ -202,7 +171,8 @@ html {
 }
 
 @media (max-width: 860px) {
-  .cat {
+  .cat,
+  .cat:nth-child(even) {
     grid-template-columns: 1fr;
     gap: var(--s-6);
   }
@@ -212,25 +182,16 @@ html {
   }
 
   .cat-photo {
-    position: relative;
-    top: auto;
+    height: auto;
     aspect-ratio: 16 / 10;
   }
 
   .cats {
-    gap: var(--s-9);
+    gap: var(--s-8);
   }
 
   .ask-inner {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .svc-list li {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: var(--s-3);
   }
 }
 
@@ -248,11 +209,6 @@ html {
     font-size: 0.975rem;
   }
 
-  .cat-nav a {
-    padding: 6px 14px;
-    font-size: 0.875rem;
-  }
-
   .cats {
     padding-block: var(--s-7);
     gap: var(--s-8);
@@ -263,35 +219,36 @@ html {
   }
 
   .cat h2 {
-    font-size: 2.1rem;
+    font-size: 2rem;
   }
 
   .cat-intro {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
 
   .svc-list {
-    margin-top: var(--s-5);
+    margin-top: var(--s-4);
   }
 
   .svc-list li {
     flex-direction: row;
     align-items: center;
-    padding-block: var(--s-4);
-    gap: var(--s-4);
+    padding-block: 12px;
+    gap: var(--s-3);
   }
 
   .svc-list h3 {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
   }
 
   .svc-list p {
-    font-size: 0.925rem;
+    font-size: 0.9rem;
   }
 
   .svc-list a {
-    padding: 7px 16px;
-    font-size: 0.875rem;
+    min-width: 88px;
+    padding: 7px 14px;
+    font-size: 0.85rem;
   }
 
   .ask {
