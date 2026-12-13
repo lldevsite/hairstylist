@@ -1,6 +1,5 @@
-/* Numero WhatsApp in formato internazionale, senza + e senza spazi.
-   DA VERIFICARE: se WhatsApp è attivo su un cellulare, sostituire con quel numero. */
-const WA_NUMBER = "390321838414";
+/* Numero WhatsApp in formato internazionale, senza + e senza spazi. */
+const WA_NUMBER = "393929691590";
 
 /* ?statico disattiva le animazioni allo scroll (utile per gli screenshot) */
 if (!/[?&]statico\b/.test(location.search)) document.documentElement.classList.add("js");
