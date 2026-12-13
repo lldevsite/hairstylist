@@ -5,8 +5,8 @@
 .page-hero {
   position: relative;
   overflow: hidden;
-  background: var(--magenta);
-  color: #fff;
+  background: var(--magenta-soft);
+  color: var(--plum);
   padding-top: calc(var(--header-h) + var(--s-9));
   padding-bottom: var(--s-9);
 }
@@ -19,7 +19,7 @@
 .page-hero p {
   margin-top: var(--s-5);
   max-width: 52ch;
-  color: #fff5f9;
+  color: var(--ink-soft);
   animation: page-rise 1.1s var(--ease-out) 0.15s both;
 }
 
@@ -29,8 +29,8 @@
   bottom: -6vw;
   width: min(62vw, 820px);
   aspect-ratio: 1617 / 751;
-  background: #fff;
-  opacity: 0.08;
+  background: var(--magenta);
+  opacity: 0.06;
   -webkit-mask: url("../img/debora-mark.png") no-repeat center / contain;
   mask: url("../img/debora-mark.png") no-repeat center / contain;
   pointer-events: none;

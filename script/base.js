@@ -27,6 +27,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   initMenu();
   initHeader();
   initWhatsApp();
+  initWaFab();
   initReveal();
   initFlipCards();
   initLightbox();
@@ -306,4 +307,16 @@ function initLegalToc() {
       if (mq.matches) toc.open = false;
     });
   });
+}
+
+/* --- Pulsante WhatsApp flottante: nascosto in cima, visibile appena si scorre --- */
+function initWaFab() {
+  const fab = document.querySelector(".wa-fab");
+  if (!fab || document.body.dataset.page !== "home") return;
+
+  const update = function () {
+    fab.classList.toggle("is-visible", window.scrollY > 30);
+  };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
 }

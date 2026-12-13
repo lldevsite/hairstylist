@@ -6,8 +6,8 @@
 .hero {
   position: relative;
   min-height: max(640px, 100svh);
-  background: var(--magenta);
-  color: #fff;
+  background: var(--magenta-soft);
+  color: var(--plum);
   overflow: hidden;
   isolation: isolate;
   display: flex;
@@ -18,18 +18,21 @@
   inset: 0 0 0 auto;
   width: 64%;
   z-index: -1;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 22%, #000 62%);
-  mask-image: linear-gradient(to right, transparent 0%, transparent 22%, #000 62%);
-}
-
-/* tinge di magenta la parte rosa già presente nella foto, così si fonde col fondo */
-.hero-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, var(--magenta) 30%, rgba(193, 36, 113, 0) 58%);
-  mix-blend-mode: multiply;
-  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.15) 14%,
+    rgba(0, 0, 0, 0.65) 30%,
+    #000 50%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.15) 14%,
+    rgba(0, 0, 0, 0.65) 30%,
+    #000 50%
+  );
 }
 
 .hero-photo picture {
@@ -54,8 +57,8 @@
   bottom: -4vw;
   width: 70vw;
   aspect-ratio: 1617 / 751;
-  background: #fff;
-  opacity: 0.07;
+  background: var(--magenta);
+  opacity: 0.06;
   -webkit-mask: url("../img/debora-mark.png") no-repeat center / contain;
   mask: url("../img/debora-mark.png") no-repeat center / contain;
   animation: hero-mark 2.4s var(--ease-in-out) 0.2s both;
@@ -63,6 +66,7 @@
 
 .hero-inner {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -74,6 +78,16 @@
   max-width: 620px;
 }
 
+.hero-eyebrow {
+  margin-bottom: var(--s-4);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--magenta-deep);
+  animation: hero-fade 0.9s var(--ease-out) both;
+}
+
 .hero h1 {
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -83,7 +97,10 @@
 .hero h1 .line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em;
+  padding-top: 0.04em;
+  margin-top: -0.04em;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.14em;
 }
 
 .hero h1 .line > span {
@@ -97,17 +114,29 @@
 
 .hero-text {
   margin-top: var(--s-5);
-  max-width: 44ch;
-  color: #fff5f9;
+  max-width: 42ch;
+  color: var(--ink-soft);
   animation: hero-fade 1s var(--ease-out) 0.45s both;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--s-4);
   margin-top: var(--s-6);
   animation: hero-fade 1s var(--ease-out) 0.6s both;
+}
+
+.hero-actions .btn-ghost {
+  color: var(--plum);
+  border-color: rgba(42, 12, 29, 0.32);
+}
+
+.hero-actions .btn-ghost:hover {
+  background: rgba(193, 36, 113, 0.08);
+  border-color: var(--magenta);
+  color: var(--magenta-deep);
 }
 
 .hero-rating {
@@ -119,13 +148,17 @@
   gap: var(--s-3);
   font-size: 0.95rem;
   text-decoration: none;
-  color: #fff5f9;
+  color: var(--ink-soft);
   animation: hero-fade 1s var(--ease-out) 0.8s both;
 }
 
 .hero-rating strong {
-  color: #fff;
+  color: var(--plum);
   font-weight: 700;
+}
+
+.hero-rating .stars {
+  color: var(--magenta);
 }
 
 .stars {
@@ -141,7 +174,12 @@
 
 @keyframes hero-line {
   from {
-    transform: translateY(105%);
+    opacity: 0;
+    transform: translateY(130%);
+  }
+
+  20% {
+    opacity: 1;
   }
 }
 
@@ -939,18 +977,30 @@
     width: 100%;
     height: 62svh;
     min-height: 380px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   /* su mobile niente tendina laterale: la foto si mette a fuoco e si assesta */
   .hero-photo img {
-    object-position: 84% 20%;
+    object-position: 84% 18%;
     animation: hero-photo-mobile 1.6s var(--ease-out) both;
   }
 
   .hero-photo::after {
-    display: none;
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgba(246, 219, 231, 0) 54%,
+      rgba(246, 219, 231, 0.82) 82%,
+      #f6dbe7 95%,
+      #f6dbe7 100%
+    );
+    pointer-events: none;
   }
 
   .hero-watermark {
@@ -962,7 +1012,7 @@
 
   .hero-inner {
     padding-top: 0;
-    margin-top: -18svh;
+    margin-top: -12svh;
     padding-bottom: var(--s-7);
   }
 
@@ -1049,7 +1099,7 @@
   }
 
   .hero-inner {
-    margin-top: -14svh;
+    margin-top: -10svh;
     align-items: center;
     text-align: center;
   }
@@ -1060,6 +1110,11 @@
     align-items: center;
   }
 
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    margin-bottom: var(--s-3);
+  }
+
   .hero h1 {
     font-size: clamp(2.4rem, 11vw, 2.9rem);
   }
@@ -1067,7 +1122,9 @@
   .hero-text {
     margin-top: var(--s-4);
     font-size: 0.975rem;
-    max-width: 34ch;
+    line-height: 1.55;
+    max-width: 32ch;
+    text-wrap: balance;
   }
 
   .hero-actions {
@@ -1075,10 +1132,11 @@
     align-items: center;
     gap: var(--s-3);
     margin-top: var(--s-5);
+    width: 100%;
   }
 
   .hero-actions .btn {
-    width: 232px;
+    width: min(100%, 268px);
     justify-content: space-between;
   }
 

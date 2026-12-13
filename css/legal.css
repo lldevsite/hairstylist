@@ -5,8 +5,8 @@
 .page-hero {
   position: relative;
   overflow: hidden;
-  background: var(--magenta);
-  color: #fff;
+  background: var(--magenta-soft);
+  color: var(--plum);
   padding-top: calc(var(--header-h) + var(--s-8));
   padding-bottom: var(--s-8);
 }
@@ -19,7 +19,7 @@
 .page-hero p {
   margin-top: var(--s-4);
   max-width: 58ch;
-  color: #fff5f9;
+  color: var(--ink-soft);
   animation: page-rise 1s var(--ease-out) 0.12s both;
 }
 
@@ -30,7 +30,7 @@
   align-items: center;
   gap: var(--s-3) var(--s-5);
   font-size: 0.925rem;
-  color: #fff5f9;
+  color: var(--ink-soft);
   animation: page-rise 1s var(--ease-out) 0.2s both;
 }
 
@@ -39,7 +39,8 @@
   align-items: center;
   padding: 6px 14px;
   border-radius: var(--r-pill);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--magenta-deep);
+  border: 1px solid rgba(193, 36, 113, 0.35);
   text-decoration: none;
   font-weight: 500;
   transition:
@@ -49,9 +50,9 @@
 }
 
 .page-hero-link:hover {
-  background: #fff;
-  border-color: #fff;
-  color: var(--magenta);
+  background: var(--magenta);
+  border-color: var(--magenta);
+  color: #fff;
 }
 
 .page-hero-mark {
@@ -60,8 +61,8 @@
   bottom: -6vw;
   width: min(56vw, 760px);
   aspect-ratio: 1617 / 751;
-  background: #fff;
-  opacity: 0.08;
+  background: var(--magenta);
+  opacity: 0.06;
   -webkit-mask: url("../img/debora-mark.png") no-repeat center / contain;
   mask: url("../img/debora-mark.png") no-repeat center / contain;
   pointer-events: none;

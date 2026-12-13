@@ -49,19 +49,38 @@
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 900;
-  color: #fff;
+  color: var(--plum);
   transition:
     background-color 0.4s var(--ease-out),
     color 0.4s var(--ease-out),
     box-shadow 0.4s var(--ease-out);
 }
 
+.site-header .brand {
+  color: var(--magenta);
+}
+
 .site-header.is-solid {
   background: rgba(251, 244, 247, 0.94);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   backdrop-filter: saturate(1.4) blur(12px);
-  color: var(--magenta);
+  color: var(--plum);
   box-shadow: 0 1px 0 rgba(42, 12, 29, 0.08);
+}
+
+body[data-page="home"] .site-header:not(.is-solid) .brand,
+body[data-page="home"] .site-header:not(.is-solid) .menu-button {
+  filter: drop-shadow(0 1px 6px rgba(255, 255, 255, 0.85));
+}
+
+body[data-page="home"] .site-header:not(.is-solid) .main-nav a:not(.btn-call) {
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75);
+}
+
+body[data-page="home"] .site-header:not(.is-solid) .btn-call {
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 .header-inner {
@@ -84,6 +103,7 @@
   text-decoration: none;
   position: relative;
   padding-block: var(--s-2);
+  transition: color 0.3s var(--ease-out);
 }
 
 .main-nav a::after {
@@ -93,10 +113,15 @@
   right: 0;
   bottom: 2px;
   height: 1px;
-  background: currentColor;
+  background: var(--magenta);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.45s var(--ease-out);
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--magenta);
 }
 
 .main-nav a:hover::after,
@@ -106,9 +131,20 @@
 }
 
 .site-header .btn-call {
-  border: 1px solid currentColor;
+  color: var(--magenta-deep);
+  border: 1px solid rgba(193, 36, 113, 0.45);
   border-radius: var(--r-pill);
   padding: 9px 18px;
+  transition:
+    background-color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.site-header .btn-call:hover {
+  background: var(--magenta);
+  border-color: var(--magenta);
+  color: #fff;
 }
 
 .site-header .btn-call::after {
@@ -122,13 +158,15 @@
   align-items: center;
   justify-content: center;
   margin-right: -10px;
+  color: var(--magenta);
 }
 
 .menu-button span,
 .menu-button span::before {
   display: block;
   width: 24px;
-  height: 1.5px;
+  height: 2.2px;
+  border-radius: 2px;
   background: currentColor;
   position: relative;
 }
@@ -142,7 +180,7 @@
 }
 
 .menu-button span {
-  transform: translateY(-3px);
+  transform: translateY(-3.5px);
 }
 
 /* --- Menu mobile --- */
@@ -168,8 +206,8 @@
   inset: 0 0 0 auto;
   z-index: 1001;
   width: min(88vw, 380px);
-  background: var(--magenta);
-  color: #fff;
+  background: var(--magenta-soft);
+  color: var(--plum);
   padding: var(--s-5) var(--s-6) var(--s-6);
   display: flex;
   flex-direction: column;
@@ -193,6 +231,7 @@
 
 .side-menu-head .brand {
   --mark-h: 30px;
+  color: var(--magenta);
 }
 
 #menu-close {
@@ -201,6 +240,12 @@
   display: grid;
   place-items: center;
   margin-right: -10px;
+  color: var(--plum);
+  transition: color 0.25s var(--ease-out);
+}
+
+#menu-close:hover {
+  color: var(--magenta);
 }
 
 .side-menu-links a {
@@ -210,21 +255,32 @@
   line-height: 1.15;
   padding-block: var(--s-2);
   text-decoration: none;
+  transition: color 0.25s var(--ease-out);
 }
 
 .side-menu-links a:hover {
-  color: var(--magenta-soft);
+  color: var(--magenta);
 }
 
 .side-menu-foot {
   margin-top: auto;
+  padding-top: var(--s-5);
+  border-top: 1px solid rgba(42, 12, 29, 0.12);
   display: grid;
   gap: var(--s-3);
   font-size: 0.95rem;
+  color: var(--ink-soft);
 }
 
 .side-menu-foot a {
   text-decoration: none;
+  color: var(--magenta-deep);
+  font-weight: 600;
+  transition: color 0.25s var(--ease-out);
+}
+
+.side-menu-foot a:hover {
+  color: var(--magenta);
 }
 
 /* --- Bottoni --- */
@@ -296,6 +352,22 @@
   background: var(--magenta-deep);
 }
 
+.btn-cta {
+  background: var(--magenta);
+  color: #fff;
+  box-shadow: 0 12px 28px -10px rgba(193, 36, 113, 0.42);
+}
+
+.btn-cta .btn-icon {
+  background: #fff;
+  color: var(--magenta);
+}
+
+.btn-cta:hover {
+  background: var(--magenta-deep);
+  box-shadow: 0 14px 30px -8px rgba(143, 22, 82, 0.52);
+}
+
 .btn-ghost {
   padding: 0 var(--s-5);
   border: 1px solid currentColor;
@@ -343,6 +415,7 @@
   font-weight: 600;
   box-shadow: 0 10px 28px -8px rgba(17, 80, 40, 0.55);
   transition:
+    opacity 0.3s ease,
     gap 0.45s var(--ease-out),
     padding 0.45s var(--ease-out),
     background-color 0.3s var(--ease-out),
@@ -386,6 +459,26 @@
   border: 2px solid var(--whatsapp);
   animation: wa-ring 2.8s var(--ease-out) 2s 3;
   pointer-events: none;
+}
+
+body[data-page="home"] .wa-fab {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+body[data-page="home"] .wa-fab::before {
+  animation: none;
+}
+
+body[data-page="home"] .wa-fab.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+body[data-page="home"] .wa-fab.is-visible::before {
+  animation: wa-ring 2.8s var(--ease-out) 0.6s 3;
 }
 
 @keyframes wa-ring {
